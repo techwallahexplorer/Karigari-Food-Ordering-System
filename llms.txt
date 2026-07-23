@@ -1,0 +1,51 @@
+# Karigari Food Ordering System
+
+A full-stack food ordering application featuring real-time cart management, order tracking, and Firebase Realtime Database integration.
+
+## Overview
+
+The Karigari Food Ordering System is a web-based platform that allows users to browse menu items, manage their cart, and track orders in real time. It pairs a lightweight Vanilla JavaScript frontend with an Express.js Node backend, utilizing Firebase Realtime Database for persistent, low-latency data synchronization.
+
+## Features
+
+- Dynamic menu browsing categorized by item types.
+- Real-time shopping cart management.
+- QR code-based payment system integration.
+- Live order status tracking.
+- Automated database initialization for testing (`init-db.js`).
+
+## Technologies
+
+- **Primary Language**: JavaScript (Node.js & Browser)
+- **Backend Framework**: Express.js
+- **Frontend Architecture**: Vanilla HTML, CSS, JavaScript
+- **Database**: Firebase Realtime Database
+- **Package Manager**: npm
+
+## Architecture
+
+- `server.js`: The Express server acting as the primary backend entry point, defining all API endpoints and Firebase Admin initialization.
+- `eaters/`: Contains the frontend assets.
+  - `eaters/index.html`: Main application interface.
+  - `eaters/main.js`: Client-side JavaScript handling UI interactions and API requests.
+  - `eaters/style.css`: Application styling.
+  - `eaters/assets/`: Static resources such as images and icons.
+- `init-db.js`: A utility script to seed the Firebase Realtime Database with initial menu data.
+
+## API
+
+The backend exposes a simple REST API:
+- `GET /api/menu` - Fetch all menu items from Firebase.
+- `POST /api/orders` - Submit a new food order.
+- `GET /api/orders/:orderId` - Retrieve the current status of a specific order.
+
+## Configuration
+
+- The backend requires a `serviceAccountKey.json` file in the project root for Firebase Admin authentication.
+- Environment variables are loaded via `dotenv` (expected: `PORT` and `FIREBASE_DATABASE_URL` in `.env`).
+
+## AI Guidance
+
+- All database interactions are routed through `firebase-admin` within `server.js`; do not attempt to use the client-side Firebase SDK.
+- The frontend in `eaters/` does not use a bundler (no Webpack/Vite); scripts are loaded directly in the browser.
+- Prefer `server.js` for extending backend routes.
